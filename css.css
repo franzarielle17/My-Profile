@@ -1,0 +1,753 @@
+*{
+    margin: 0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --bg:#ffffff;
+    --text:#4b3621;
+    --beige:#f5f0e6;
+    --brown:#6f4e37;
+    --glass:rgba(245,240,230,0.7);
+}
+
+body.dark{
+    --bg:#1c1b1a;
+    --text:#f5f0e6;
+    --beige:#2a2623;
+    --brown:#c8a27c;
+    --glass:rgba(40,35,32,0.7);
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.4s;
+}
+
+/* Navbar */
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:999;
+    background:var(--glass);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:var(--brown);
+}
+
+.menu-toggle{
+    display:none;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--brown);
+    font-weight:500;
+}
+
+#themeToggle{
+    background:none;
+    border:none;
+    font-size:18px;
+    cursor:pointer;
+}
+
+#viewToggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:10px 15px;
+    background:black;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    z-index:9999;
+}
+
+/* Make images responsive */
+img{
+    max-width:100%;
+    height:auto;
+}
+
+/* Hero */
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 10%;
+}
+
+.hero-text h1{
+    font-size:50px;
+    color:var(--brown);
+}
+
+.hero-text p{
+    margin:15px 0 30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.btn{
+    padding:12px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.gradient{
+    background:linear-gradient(135deg,#6f4e37,#a67c52);
+    color:white;
+}
+
+.gradient:hover{
+    transform:scale(1.05);
+}
+
+.outline{
+    border:2px solid var(--brown);
+    color:var(--brown);
+}
+
+.outline:hover{
+    background:var(--brown);
+    color:white;
+}
+
+.hero-img img{
+    width:300px;
+    border-radius:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ABOUT SECTION DESIGN */
+.about-section {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.about-title {
+    font-family: cursive;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #5c4432;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.about-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    font-family: cursive;
+    font-size: 0.95rem;
+    color: #444;
+    transition: 0.3s ease;
+}
+
+.about-card span {
+    font-weight: bold;
+    color: #5c4432;
+}
+
+.about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+
+/* Sections */
+.section{
+    padding:90px 10%;
+}
+
+.beige{
+    background:var(--beige);
+}
+
+.bookshelf{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap:1.5rem;
+    padding:2rem;
+}
+
+.book{
+    display:flex;
+    flex-direction:column;
+    text-align:center;
+    text-decoration:none;
+    background:white;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 15px 30px rgba(0,0,0,0.1);
+    transition:0.4s ease;
+    height:100%;
+}
+
+.book img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.book p {
+    font-weight:600;
+    margin:0.8rem 0 0.2rem;
+    color:var(--text);
+}
+
+.book span {
+    font-size:0.85rem;
+    color:var(--text);
+    opacity:0.7;
+}
+
+.book:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 40px rgba(0,0,0,0.2);
+}
+
+.soft-divider{
+    height:1px;
+    width:100%;
+    background:linear-gradient(90deg,
+        transparent,
+        rgba(0,0,0,0.15),
+        transparent
+    );
+    margin:2.5rem 0;
+}
+.collection{
+    margin:3rem 0;
+}
+
+.section h3{
+    font-size:36px;
+    margin-bottom:15px;
+    color:var(--brown);
+}
+
+/* FIGURINE CAROUSEL */
+.figurine-carousel{
+    display:flex;
+    gap:2rem;
+    overflow-x:auto;
+    padding:2rem 0;
+    scroll-snap-type:x mandatory;
+}
+
+.figurine-card{
+    position:relative;
+    width:190px;
+    height:260px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    flex:0 0 auto;
+    scroll-snap-align:start;
+    overflow:hidden;
+    transition:0.3s ease;
+}
+
+.figurine-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.figurine-card .title{
+    position:absolute;
+    bottom:10px;
+    left:10px;
+    font-size:14px;
+    font-weight:500;
+    color:#423535;
+}
+
+.figurine-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Hide Scrollbar */
+.figurine-carousel::-webkit-scrollbar{
+    display:none;
+}
+
+/* -------------------- MAKEUP STYLE -------------------- */
+
+.makeup-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:1.5rem;
+}
+
+.makeup-item{
+    background:white;
+    padding:1rem;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.makeup-item img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:14px;
+}
+
+.makeup-item:hover{
+    transform:translateY(-8px);
+}
+
+.games-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:2rem;
+}
+
+.game-card{
+    display:flex;
+    background:#C4A484;
+    color:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    transition:0.4s;
+}
+
+.game-card img{
+    width:180px;
+    height:100%;
+    object-fit:cover;
+}
+
+.game-info{
+    padding:1.5rem;
+}
+
+.game-info h4{
+    margin-bottom:0.5rem;
+}
+
+.game-info p{
+    color:#411900;
+    font-weight:600;
+    margin-bottom:0.5rem;
+}
+
+.game-card:hover{
+    transform:translateY(-6px);
+}
+
+.section h2{
+    text-align:center;
+    font-family:cursive;
+    font-size:2.3rem;
+    margin-bottom:50px;
+    color:var(--brown);
+}
+
+/* Mobile Responsive */
+@media(max-width:768px){
+    .games-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* FAMILY ID STYLE */
+.family-id{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.1);
+    transition:0.4s ease;
+}
+
+.family-id img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    border-radius:15px;
+}
+
+.id-info h3{
+    color:#423535;
+    margin-bottom:10px;
+}
+
+.id-info p{
+    font-size:0.9rem;
+    margin-bottom:5px;
+    color:#423535;
+}
+
+.family-id:hover{
+    transform:translateY(-8px);
+    box-shadow:0 25px 45px rgba(0,0,0,0.15);
+}
+
+/* SCRAPBOOK SECTION */
+.scrapbook{
+    display:grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content:center;
+    gap:3rem;
+}
+
+.scrapbook-section h2{
+    font-family:cursive;
+    margin-bottom:3rem;
+    font-size:2rem;
+    color:#5c4432;
+}
+
+.scrapbook{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:3rem;
+    max-width:1000px;
+    margin:auto;
+}
+
+/* Polaroid Card */
+.polaroid{
+    background:white;
+    padding:1rem;
+    width:220px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    border-radius:6px;
+    position:relative;
+    transition:0.3s ease;
+}
+
+.polaroid img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:4px;
+}
+
+.caption{
+    margin-top:0.8rem;
+    font-family:cursive;
+    font-size:0.9rem;
+    color:#444;
+}
+
+/* Slight rotations */
+.rotate-left{
+    transform:rotate(-4deg);
+}
+
+.rotate-right{
+    transform:rotate(4deg);
+}
+
+/* Hover effect */
+.polaroid:hover{
+    transform:scale(1.05);
+}
+
+/* Scrapbook Note */
+.note{
+    background:#fff3cd;
+    padding:1.5rem;
+    width:260px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    font-family:cursive;
+    font-size:0.95rem;
+    color:#5c4432;
+    transform:rotate(-2deg);
+}
+
+/* FLIP CARD */
+.flip-card{
+    perspective:1000px;
+    cursor:pointer;
+}
+
+.flip-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transition:transform 0.6s;
+    transform-style:preserve-3d;
+}
+
+.flip-card:hover .flip-inner{
+    transform:rotateY(180deg);
+}
+
+.flip-front, .flip-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    top:0;
+    left:0;
+}
+
+.flip-back{
+    background:#fff3cd;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:1rem;
+    transform:rotateY(180deg);
+    font-family:cursive;
+    font-size:0.9rem;
+    text-align:center;
+    color: #423535;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--bg);
+}
+
+.contact-title {
+    font-family: cursive;
+    font-size: 2.3rem;
+    margin-bottom: 50px;
+    color: #5c4432;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.contact-card {
+    background:white;
+    padding: 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #444;
+    font-family: cursive;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-card span {
+    font-weight: bold;
+    color: #5c4432;
+    font-size: 1rem;
+}
+
+.contact-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* Footer upgrade */
+footer {
+    background: #5c4432;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-family: cursive;
+    font-size: 0.9rem;
+}
+
+/* Cards */
+.cards{
+    display:flex;
+    gap:25px;
+    margin-top:25px;
+}
+
+.card{
+    flex:1;
+    padding:35px;
+    border-radius:20px;
+    background:var(--bg);
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    text-align:center;
+    font-weight:500;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-10px) scale(1.02);
+}
+
+/* Animations */
+.fade-in{
+    opacity:0;
+    transform:translateY(30px);
+    transition:1s;
+}
+
+.fade-in.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* Footer */
+footer{
+    background:var(--brown);
+    color:var(--bg);
+    text-align:center;
+    padding:30px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+        padding-top:100px;
+    }
+
+    .hero-img{
+        margin-top:40px;
+    }
+
+    .cards{
+        flex-direction:column;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:70px;
+        right:0;
+        background:var(--beige);
+        flex-direction:column;
+        width:100%;
+        display:none;
+        padding:20px;
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .hero-text h1 {
+        color: #423535;
+    }
+
+    .hero-text p {
+        color: #423535;
+    }
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+footer{
+    margin-top:auto;
+}
+
+.nav-links a.active{
+    border-bottom:2px solid var(--brown);
+    padding-bottom:5px;
+}
+
+/* Fix My Boyfriend Title */
+#boyfriend h2 {
+    text-align: center;
+}
+
+/* Fix Makeup text in dark mode */
+.dark .makeup-item p {
+    color: #423535;
+}
+
+/* Fix book title color consistency */
+.book-title {
+    color: #423535;
+}
+
+.dark .book-title {
+    color: #423535;
+}
+
+/* Fix figurine layout spacing */
+.figurine-carousel {
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* FIX BOOK TITLES */
+.book-title{
+    font-weight:600;
+    margin:0.8rem 0 0.2rem;
+    color:#423535;
+}
+
+.book-author{
+    font-size:0.85rem;
+    color:#423535;
+    opacity:0.7;
+}
+
+/* FIX MAKEUP TEXT */
+.makeup-item p{
+    color:#423535;
+    font-weight:600;
+    margin-top:10px;
+}
+
+body.dark .makeup-item{
+    background:white;
+}
